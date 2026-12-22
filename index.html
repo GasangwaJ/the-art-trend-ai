@@ -54,8 +54,8 @@
   </section>
 
   <section class="section">
-    <h2>AI Tools — The Core of THE ART TREND AI</h2>
-    <p>Three AI layers that turn browsing into cultural understanding.</p>
+    <h2>AI Tools — Powered by Claude</h2>
+    <p>Three live AI layers that turn browsing into cultural understanding.</p>
     <div class="two-col">
       <div class="ai-box">
         <h3>1. AI Cultural Story Guide</h3>
@@ -83,9 +83,11 @@
     </div>
   </section>
 
-  <footer>© THE ART TREND AI — Kigali, Rwanda · AI-powered cultural commerce</footer>
+  <footer>© THE ART TREND AI — Kigali, Rwanda · Powered by Claude</footer>
 
   <script>
+    const API_URL = "https://the-art-trend-ai.vercel.app/api/chat";
+
     const products = [
       { name: "Rwanda Classic Shirt", price: 120 },
       { name: "Sixas Portrait", price: 80 },
@@ -95,16 +97,6 @@
       { name: "Visit Rwanda Cap", price: 70 },
       { name: "Handmade African Print Kimono", price: 100 }
     ];
-
-    const stories = {
-      "rwanda classic shirt": "The Rwanda Classic Shirt blends contemporary tailoring with Rwandan textile identity. Each pattern carries visual language rooted in East African craft traditions, making it both a modern garment and a cultural statement.",
-      "sixas portrait": "Sixas portraits celebrate African portraiture as a living archive. The work honours facial expression, adornment and presence — turning individual identity into cultural memory.",
-      "african traditional necklaces": "Traditional African necklaces are more than ornament. Beadwork often signals region, status, ceremony and storytelling, passed down through generations of makers.",
-      "african ethnic bracelets": "Ethnic bracelets carry layered meaning — colour, material and pattern often reference community, rite and heritage. Wearing them connects the buyer to a longer chain of craftsmanship.",
-      "black rwandan flag jacket": "The Black Rwandan Flag Jacket is wearable national pride. It fuses flag symbolism with streetwear form, letting cultural identity travel with the wearer.",
-      "visit rwanda cap": "The Visit Rwanda Cap is a tourism souvenir reimagined as cultural storytelling — a small object that carries place, memory and national brand.",
-      "handmade african print kimono": "The Handmade African Print Kimono bridges African textile tradition with global fashion. Each print is a narrative of pattern, colour and craft heritage."
-    };
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
@@ -116,32 +108,37 @@
         </div>`).join("");
     }
 
+    async function askAI(prompt, outId) {
+      const out = document.getElementById(outId);
+      out.textContent = "Claude is thinking...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json();
+        out.textContent = data.reply || data.error || "No response.";
+      } catch (e) {
+        out.textContent = "AI error: " + e.message;
+      }
+    }
+
     function runGuide() {
-      const input = document.getElementById("guideInput").value.trim().toLowerCase();
-      const out = document.getElementById("aiResult");
-      if (!input) { out.textContent = "Please enter a product name."; return; }
-      const story = stories[input];
-      out.textContent = story
-        ? "AI Cultural Story — " + input + ":\n\n" + story
-        : "AI Cultural Story for \"" + input + "\":\n\nThis piece connects African craftsmanship with global buyers. The Art Trend AI interprets its materials, motifs and heritage so you understand what you are buying — not just what it looks like.";
+      const input = document.getElementById("guideInput").value.trim();
+      if (!input) { document.getElementById("aiResult").textContent = "Please enter a product name."; return; }
+      askAI("You are the AI Cultural Story Guide for THE ART TREND AI, an African art marketplace in Kigali, Rwanda. Write a short, vivid 3-4 sentence cultural story for the product: " + input + ". Explain its origin, meaning, materials and heritage for global buyers.", "aiResult");
     }
 
     function runGift() {
-      const q = document.getElementById("giftInput").value.trim().toLowerCase();
-      const out = document.getElementById("giftResult");
-      if (!q) { out.textContent = "Tell me a budget or occasion."; return; }
-      const budgetMatch = q.match(/\$?(\d+)/);
-      const budget = budgetMatch ? parseInt(budgetMatch[1]) : null;
-      let picks = products.filter(p => !budget || p.price <= budget);
-      if (picks.length === 0) picks = products.slice().sort((a,b) => a.price - b.price).slice(0, 2);
-      out.textContent = "AI Gift Concierge recommendation:\n\n" +
-        picks.slice(0, 3).map(p => "• " + p.name + " — $" + p.price).join("\n") +
-        "\n\nAll available at mainstack.com/thearttrend";
+      const q = document.getElementById("giftInput").value.trim();
+      if (!q) { document.getElementById("giftResult").textContent = "Tell me a budget or occasion."; return; }
+      const catalog = products.map(p => p.name + " ($" + p.price + ")").join(", ");
+      askAI("You are the AI Gift Concierge for THE ART TREND AI. Customer says: " + q + ". Recommend the best 1-2 items from: " + catalog + ". Keep it warm and concise.", "giftResult");
     }
 
     function runCurator() {
-      const out = document.getElementById("curatorResult");
-      out.textContent = "AI Art Curator:\n\nAfrican art is not a single style — it is a living system of memory, craft and identity. Every pattern, colour and object carries meaning shaped by community and history.\n\nThe Art Trend AI helps global buyers read that meaning, so each purchase supports African artists and preserves cultural knowledge for the next generation.";
+      askAI("You are the AI Art Curator for THE ART TREND AI, based in Kigali, Rwanda. In 3-4 inspiring sentences, explain to global buyers why African art matters and how buying supports African artists and preserves heritage.", "curatorResult");
     }
 
     renderProducts();
