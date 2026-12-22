@@ -27,7 +27,13 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json();
-    const text = data?.content?.filter(b => b.type === "text").map(b => b.text).join("") || "No response from AI.";
+    console.log("ANTHROPIC_RAW:", JSON.stringify(data));
+
+if (data.error) {
+  return res.status(200).json({ reply: "AI error: " + (data.error.message || JSON.stringify(data.error)) });
+}
+
+const text = data?.content?.filter(b => b.type === "text").map(b => b.text).join("") || "No response from AI.";
     console.log("Anthropic response:",JSON.stringify(data));
     return res.status(200).json({ reply: text });
   } catch (err) {
