@@ -1,7 +1,12 @@
 {
   "outputDirectory": ".",
+  "functions": {
+    "chat.js": {
+      "runtime": "nodejs20.x"
+    }
+  },
   "rewrites": [
-    { "source": "/chat", "destination": "/chat.js" },
+    { "source": "/api/chat", "destination": "/chat.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
