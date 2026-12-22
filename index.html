@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ART TREND AI</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #0b0d10; color: #f4f1ea; }
+    header { padding: 24px; border-bottom: 1px solid #262c35; display: flex; justify-content: space-between; flex-wrap: wrap; }
+    .brand { font-weight: bold; letter-spacing: 2px; }
+    .gold { color: #e8b04b; }
+    .hero { text-align: center; padding: 60px 24px; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .hero p { color: #a9a296; max-width: 600px; margin: 0 auto 24px; }
+    .btn { display: inline-block; background: #e8b04b; color: #111; font-weight: bold; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
+    .section { max-width: 1000px; margin: 0 auto; padding: 20px 24px 50px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #14181e; border: 1px solid #262c35; border-radius: 12px; padding: 18px; }
+    .price { color: #e8b04b; font-weight: bold; }
+    .buy { display: block; margin-top: 12px; text-align: center; border: 1px solid #e8b04b; color: #e8b04b; padding: 8px; border-radius: 8px; text-decoration: none; }
+    .ai-box { background: #14181e; border: 1px solid #262c35; border-radius: 12px; padding: 20px; }
+    input { width: 100%; padding: 12px; margin-bottom: 10px; background: #0e1217; border: 1px solid #262c35; color: white; border-radius: 8px; }
+    button { background: #e8b04b; color: #111; font-weight: bold; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
+    footer { text-align: center; padding: 30px; color: #a9a296; border-top: 1px solid #262c35; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">THE ART TREND <span class="gold">AI</span></div>
+    <div>Discover Africa. Understand Art. Connect the World.</div>
+  </header>
+  <section class="hero">
+    <h1>African Art, <span class="gold">Understood.</span></h1>
+    <p>AI-powered cultural stories behind every artwork and a personal concierge to help you find the perfect piece.</p>
+    <a class="btn" href="https://mainstack.com/thearttrend" target="_blank">Shop on Mainstack</a>
+  </section>
+  <section class="section">
+    <h2>Featured Works</h2>
+    <div class="grid">
+      <div class="card"><h3>Rwanda Classic Shirt</h3><p class="price">$120</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>Sixas Portrait</h3><p class="price">$80</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>African Traditional Necklaces</h3><p class="price">$35</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>African Ethnic Bracelets</h3><p class="price">$40</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>Black Rwandan Flag Jacket</h3><p class="price">$160</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>Visit Rwanda Cap</h3><p class="price">$70</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+      <div class="card"><h3>Handmade African Print Kimono</h3><p class="price">$100</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>AI Art Guide</h2>
+    <p>Enter a product name and get its cultural story.</p>
+    <div class="ai-box">
+      <input id="guideInput" placeholder="e.g. Rwanda Classic Shirt" />
+      <button onclick="runGuide()">Generate Story</button>
+      <p id="aiResult" style="margin-top:14px; color:#a9a296;"></p>
+    </div>
+  </section>
+  <footer>© THE ART TREND AI — Kigali, Rwanda</footer>
+  <script>
+    function runGuide() {
+      var input = document.getElementById("guideInput").value;
+      var out = document.getElementById("aiResult");
+      if (!input) { out.innerText = "Please type a product name."; return; }
+      out.innerText = "AI story for " + input + " — coming next!";
+    }
+  </script>
+</body>
+</html>
