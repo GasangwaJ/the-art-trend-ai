@@ -3,66 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ART TREND AI</title>
+  <title>THE ART TREND AI — Discover Africa. Understand Art. Connect the World.</title>
   <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #0b0d10; color: #f4f1ea; }
-    header { padding: 24px; border-bottom: 1px solid #262c35; display: flex; justify-content: space-between; flex-wrap: wrap; }
-    .brand { font-weight: bold; letter-spacing: 2px; }
-    .gold { color: #e8b04b; }
-    .hero { text-align: center; padding: 60px 24px; }
-    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    .hero p { color: #a9a296; max-width: 600px; margin: 0 auto 24px; }
-    .btn { display: inline-block; background: #e8b04b; color: #111; font-weight: bold; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
-    .section { max-width: 1000px; margin: 0 auto; padding: 20px 24px 50px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card { background: #14181e; border: 1px solid #262c35; border-radius: 12px; padding: 18px; }
-    .price { color: #e8b04b; font-weight: bold; }
-    .buy { display: block; margin-top: 12px; text-align: center; border: 1px solid #e8b04b; color: #e8b04b; padding: 8px; border-radius: 8px; text-decoration: none; }
-    .ai-box { background: #14181e; border: 1px solid #262c35; border-radius: 12px; padding: 20px; }
-    input { width: 100%; padding: 12px; margin-bottom: 10px; background: #0e1217; border: 1px solid #262c35; color: white; border-radius: 8px; }
-    button { background: #e8b04b; color: #111; font-weight: bold; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
-    footer { text-align: center; padding: 30px; color: #a9a296; border-top: 1px solid #262c35; }
+    :root { --bg:#0b0d10; --panel:#14181e; --gold:#e8b04b; --text:#f4f1ea; --muted:#a9a296; --line:#262c35; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { padding:24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:800; letter-spacing:2px; }
+    .brand span { color:var(--gold); }
+    .tagline { color:var(--muted); font-size:0.85rem; }
+    .badge { background:#1f2933; color:var(--gold); font-size:0.72rem; padding:4px 10px; border-radius:999px; border:1px solid var(--gold); }
+    .hero { padding:64px 24px 48px; text-align:center; max-width:900px; margin:0 auto; }
+    .hero h1 { font-size:2.3rem; line-height:1.15; margin-bottom:14px; }
+    .hero h1 em { color:var(--gold); font-style:normal; }
+    .hero p { color:var(--muted); max-width:640px; margin:0 auto 24px; }
+    .cta { display:inline-block; background:var(--gold); color:#111; font-weight:700; padding:12px 26px; border-radius:999px; text-decoration:none; }
+    .section { max-width:1100px; margin:0 auto; padding:28px 24px 50px; }
+    .section h2 { font-size:1.45rem; margin-bottom:8px; }
+    .section > p { color:var(--muted); margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+    .card h3 { font-size:1rem; }
+    .price { color:var(--gold); font-weight:700; }
+    .btn { margin-top:auto; text-align:center; border:1px solid var(--gold); color:var(--gold); padding:8px 12px; border-radius:8px; text-decoration:none; font-size:0.88rem; cursor:pointer; background:transparent; }
+    .ai-box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; display:grid; gap:12px; }
+    .ai-box input { width:100%; background:#0e1217; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:12px; font-family:inherit; }
+    .ai-box button { background:var(--gold); border:none; color:#111; font-weight:700; padding:11px 22px; border-radius:8px; cursor:pointer; }
+    .result { color:var(--muted); white-space:pre-wrap; font-size:0.95rem; }
+    .two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    footer { text-align:center; padding:36px 24px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--line); }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">THE ART TREND <span class="gold">AI</span></div>
-    <div>Discover Africa. Understand Art. Connect the World.</div>
+    <div class="brand">THE ART TREND <span>AI</span></div>
+    <div class="badge">AI-Powered Cultural Commerce</div>
+    <div class="tagline">Discover Africa. Understand Art. Connect the World.</div>
   </header>
+
   <section class="hero">
-    <h1>African Art, <span class="gold">Understood.</span></h1>
-    <p>AI-powered cultural stories behind every artwork and a personal concierge to help you find the perfect piece.</p>
-    <a class="btn" href="https://mainstack.com/thearttrend" target="_blank">Shop on Mainstack</a>
+    <h1>African art, <em>understood</em> — not just sold.</h1>
+    <p>AI-powered cultural stories behind every piece, and a personal concierge that helps you find the right artwork or gift.</p>
+    <a class="cta" href="https://mainstack.com/thearttrend" target="_blank">Shop on Mainstack →</a>
   </section>
+
   <section class="section">
     <h2>Featured Works</h2>
-    <div class="grid">
-      <div class="card"><h3>Rwanda Classic Shirt</h3><p class="price">$120</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>Sixas Portrait</h3><p class="price">$80</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>African Traditional Necklaces</h3><p class="price">$35</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>African Ethnic Bracelets</h3><p class="price">$40</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>Black Rwandan Flag Jacket</h3><p class="price">$160</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>Visit Rwanda Cap</h3><p class="price">$70</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-      <div class="card"><h3>Handmade African Print Kimono</h3><p class="price">$100</p><a class="buy" href="https://mainstack.com/thearttrend" target="_blank">Buy</a></div>
-    </div>
+    <p>Real pieces from The Art Trend — each with an AI-generated cultural guide.</p>
+    <div class="grid" id="productGrid"></div>
   </section>
+
   <section class="section">
-    <h2>AI Art Guide</h2>
-    <p>Enter a product name and get its cultural story.</p>
-    <div class="ai-box">
-      <input id="guideInput" placeholder="e.g. Rwanda Classic Shirt" />
-      <button onclick="runGuide()">Generate Story</button>
-      <p id="aiResult" style="margin-top:14px; color:#a9a296;"></p>
+    <h2>AI Tools — The Core of THE ART TREND AI</h2>
+    <p>Three AI layers that turn browsing into cultural understanding.</p>
+    <div class="two-col">
+      <div class="ai-box">
+        <h3>1. AI Cultural Story Guide</h3>
+        <p class="tagline">Enter a product name → get its story, origin & meaning.</p>
+        <input id="guideInput" placeholder="e.g. Rwanda Classic Shirt" />
+        <button onclick="runGuide()">Generate Cultural Story</button>
+        <div id="aiResult" class="result"></div>
+      </div>
+      <div class="ai-box">
+        <h3>2. AI Gift Concierge</h3>
+        <p class="tagline">Tell us a budget & occasion → AI picks the right piece.</p>
+        <input id="giftInput" placeholder="e.g. gift under $100 for a wedding" />
+        <button onclick="runGift()">Find the Perfect Gift</button>
+        <div id="giftResult" class="result"></div>
+      </div>
     </div>
   </section>
-  <footer>© THE ART TREND AI — Kigali, Rwanda</footer>
+
+  <section class="section">
+    <h2>3. AI Art Curator</h2>
+    <p>Why African art matters — explained for global buyers.</p>
+    <div class="ai-box">
+      <button onclick="runCurator()">Explain the Cultural Value</button>
+      <div id="curatorResult" class="result"></div>
+    </div>
+  </section>
+
+  <footer>© THE ART TREND AI — Kigali, Rwanda · AI-powered cultural commerce</footer>
+
   <script>
-    function runGuide() {
-      var input = document.getElementById("guideInput").value;
-      var out = document.getElementById("aiResult");
-      if (!input) { out.innerText = "Please type a product name."; return; }
-      out.innerText = "AI story for " + input + " — coming next!";
+    const products = [
+      { name: "Rwanda Classic Shirt", price: 120 },
+      { name: "Sixas Portrait", price: 80 },
+      { name: "African Traditional Necklaces", price: 35 },
+      { name: "African Ethnic Bracelets", price: 40 },
+      { name: "Black Rwandan Flag Jacket", price: 160 },
+      { name: "Visit Rwanda Cap", price: 70 },
+      { name: "Handmade African Print Kimono", price: 100 }
+    ];
+
+    const stories = {
+      "rwanda classic shirt": "The Rwanda Classic Shirt blends contemporary tailoring with Rwandan textile identity. Each pattern carries visual language rooted in East African craft traditions, making it both a modern garment and a cultural statement.",
+      "sixas portrait": "Sixas portraits celebrate African portraiture as a living archive. The work honours facial expression, adornment and presence — turning individual identity into cultural memory.",
+      "african traditional necklaces": "Traditional African necklaces are more than ornament. Beadwork often signals region, status, ceremony and storytelling, passed down through generations of makers.",
+      "african ethnic bracelets": "Ethnic bracelets carry layered meaning — colour, material and pattern often reference community, rite and heritage. Wearing them connects the buyer to a longer chain of craftsmanship.",
+      "black rwandan flag jacket": "The Black Rwandan Flag Jacket is wearable national pride. It fuses flag symbolism with streetwear form, letting cultural identity travel with the wearer.",
+      "visit rwanda cap": "The Visit Rwanda Cap is a tourism souvenir reimagined as cultural storytelling — a small object that carries place, memory and national brand.",
+      "handmade african print kimono": "The Handmade African Print Kimono bridges African textile tradition with global fashion. Each print is a narrative of pattern, colour and craft heritage."
+    };
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = products.map(p => `
+        <div class="card">
+          <h3>${p.name}</h3>
+          <p class="price">$${p.price}</p>
+          <a class="btn" href="https://mainstack.com/thearttrend" target="_blank">Buy on Mainstack</a>
+        </div>`).join("");
     }
+
+    function runGuide() {
+      const input = document.getElementById("guideInput").value.trim().toLowerCase();
+      const out = document.getElementById("aiResult");
+      if (!input) { out.textContent = "Please enter a product name."; return; }
+      const story = stories[input];
+      out.textContent = story
+        ? "AI Cultural Story — " + input + ":\n\n" + story
+        : "AI Cultural Story for \"" + input + "\":\n\nThis piece connects African craftsmanship with global buyers. The Art Trend AI interprets its materials, motifs and heritage so you understand what you are buying — not just what it looks like.";
+    }
+
+    function runGift() {
+      const q = document.getElementById("giftInput").value.trim().toLowerCase();
+      const out = document.getElementById("giftResult");
+      if (!q) { out.textContent = "Tell me a budget or occasion."; return; }
+      const budgetMatch = q.match(/\$?(\d+)/);
+      const budget = budgetMatch ? parseInt(budgetMatch[1]) : null;
+      let picks = products.filter(p => !budget || p.price <= budget);
+      if (picks.length === 0) picks = products.slice().sort((a,b) => a.price - b.price).slice(0, 2);
+      out.textContent = "AI Gift Concierge recommendation:\n\n" +
+        picks.slice(0, 3).map(p => "• " + p.name + " — $" + p.price).join("\n") +
+        "\n\nAll available at mainstack.com/thearttrend";
+    }
+
+    function runCurator() {
+      const out = document.getElementById("curatorResult");
+      out.textContent = "AI Art Curator:\n\nAfrican art is not a single style — it is a living system of memory, craft and identity. Every pattern, colour and object carries meaning shaped by community and history.\n\nThe Art Trend AI helps global buyers read that meaning, so each purchase supports African artists and preserves cultural knowledge for the next generation.";
+    }
+
+    renderProducts();
   </script>
 </body>
 </html>
