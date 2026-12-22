@@ -27,8 +27,8 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json();
-    const text = data?.content?.[0]?.text || "No response from AI.";
-
+    const text = data?.content?.filter(b => b.type === "text").map(b => b.text).join("") || "No response from AI.";
+    console.log("Anthropic response:",JSON.stringify(data));
     return res.status(200).json({ reply: text });
   } catch (err) {
     return res.status(500).json({ error: "AI request failed", detail: String(err) });
